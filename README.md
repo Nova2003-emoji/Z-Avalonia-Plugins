@@ -36,6 +36,20 @@ A standalone, lightweight plugin marketplace for **ZCode Avalonia** and **ZCode 
 
 ---
 
+## 关于 Z-Avalonia 原生客户端扩展
+
+除本仓库分发的 Agent 插件（`Skills` / `Commands` / `Subagents` / `Hooks` / `MCP`）外，[ZCode Avalonia](https://github.com/Nova2003-emoji/Z-Avalonia) 还在客户端主程序内提供了 3 个 **C# / Avalonia 原生 UI 扩展**（因 `.NET 10 NativeAOT` 静态编译机制无法动态加载外部 `.dll` UI 程序集，因此内置于主程序并全部**默认未安装、零后台开销**）：
+
+| 原生扩展 ID | 名称 | 说明 |
+| --- | --- | --- |
+| `zcode.client.system-monitor` | **系统资源监控** | 顶栏实时展示 CPU / 内存 / 存储 / 网络 / 温度胶囊，卸载后零采样 |
+| `zcode.client.context-insights` | **上下文洞察** | 侧栏与命令面板展示 Token、模型分布与按日趋势洞察页 |
+| `zcode.client.autonomous-decision` | **自主模式决策门控** | 结合硬规则与 `/v1/decisions` 决策模型自动审批安全操作、拦截高危越权 |
+
+在 ZCode Avalonia 的 **扩展中心 → 插件市场** 中，通过 **`Z-Avalonia 原生扩展`** 与 **`Z-Avalonia 插件库`** 筛选即可统一管理这两类扩展。
+
+---
+
 ## 仓库目录结构
 
 ```text

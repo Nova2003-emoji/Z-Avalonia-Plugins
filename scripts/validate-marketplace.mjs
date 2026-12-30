@@ -8,7 +8,7 @@
  */
 
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -133,7 +133,7 @@ if (catalog) {
       }
 
       const pluginDir = resolve(repoRoot, entry.source);
-      if (!pluginDir.startsWith(join(repoRoot, "plugins"))) {
+      if (!pluginDir.startsWith(join(repoRoot, "plugins") + sep)) {
         fail(`${name}: source escapes plugins/ directory`);
         continue;
       }
@@ -342,6 +342,15 @@ if (existsSync(hookScript)) {
   });
   if (blockRes.status === 0) {
     fail("guard-secrets.mjs failed to block 'git push --force origin main'");
+  }
+
+  const blockShortFlagRes = spawnSync(process.execPath, [hookScript], {
+    input: JSON.stringify({ tool_name: "Bash", tool_input: { command: "git push -uf origin main" } }),
+    encoding: "utf8",
+    timeout: 5000,
+  });
+  if (blockShortFlagRes.status === 0) {
+    fail("guard-secrets.mjs failed to block 'git push -uf origin main'");
   }
 }
 

@@ -40,11 +40,11 @@ if (!command) {
 const BLOCK_RULES = [
   {
     reason: "Blocked force-push to protected branch (main/master/public-release). Confirm with the user before rewriting shared history.",
-    pattern: /\bgit\s+push\b[^\n]*(?:--force\b|-f\b|--force-with-lease\b)[^\n]*\b(?:main|master|public-release)\b/i,
+    pattern: /\bgit\s+push\b[^\n]*(?:--force\b|--force-with-lease\b|(?<!\S)-[a-zA-Z]*f[a-zA-Z]*\b)[^\n]*\b(?:main|master|public-release)\b/i,
   },
   {
     reason: "Blocked force-push to protected branch (main/master/public-release). Confirm with the user before rewriting shared history.",
-    pattern: /\bgit\s+push\b[^\n]*\b(?:main|master|public-release)\b[^\n]*(?:--force\b|-f\b|--force-with-lease\b)/i,
+    pattern: /\bgit\s+push\b[^\n]*\b(?:main|master|public-release)\b[^\n]*(?:--force\b|--force-with-lease\b|(?<!\S)-[a-zA-Z]*f[a-zA-Z]*\b)/i,
   },
   {
     reason: "Blocked shell command containing a literal PEM private key header.",
