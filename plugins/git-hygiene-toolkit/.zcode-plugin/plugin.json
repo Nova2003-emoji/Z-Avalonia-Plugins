@@ -1,0 +1,13 @@
+{
+  "name": "git-hygiene-toolkit",
+  "version": "0.1.0",
+  "description": "Safe Git workflow skill, release-notes & merged-branch inspection commands, and a PreToolUse guard hook that catches force-pushes and accidental secret leaks.",
+  "author": {
+    "name": "Nova2003-emoji",
+    "url": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins"
+  },
+  "license": "Apache-2.0",
+  "skills": "skills",
+  "commands": "commands",
+  "hooks": "hooks"
+}

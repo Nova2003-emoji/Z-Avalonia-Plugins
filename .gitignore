@@ -1,0 +1,12 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Node / temporary test files
+node_modules/
+*.log
+.tmp/
+.zcode-notes.json

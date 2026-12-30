@@ -1,0 +1,17 @@
+{
+  "description": "Git Hygiene Toolkit - PreToolUse safety guard blocking force-push to protected branches and accidental secret/private-key writes via shell commands.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-secrets.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

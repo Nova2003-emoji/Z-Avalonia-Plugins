@@ -1,0 +1,12 @@
+{
+  "name": "workspace-notes-mcp",
+  "version": "0.1.0",
+  "description": "Zero-dependency local stdio MCP server for per-project scratchpad notes and TODO checklists stored in .zcode-notes.json, bundled with a skill and /todo command.",
+  "author": {
+    "name": "Nova2003-emoji",
+    "url": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins"
+  },
+  "license": "Apache-2.0",
+  "skills": "skills",
+  "commands": "commands"
+}

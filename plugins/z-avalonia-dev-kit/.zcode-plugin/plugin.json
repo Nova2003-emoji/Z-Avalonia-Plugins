@@ -1,0 +1,13 @@
+{
+  "name": "z-avalonia-dev-kit",
+  "version": "0.1.0",
+  "description": "NativeAOT & Avalonia 12 guardrails skill, structured diff review & commit message commands, and a read-only code review subagent.",
+  "author": {
+    "name": "Nova2003-emoji",
+    "url": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins"
+  },
+  "license": "Apache-2.0",
+  "skills": "skills",
+  "commands": "commands",
+  "agents": "agents"
+}

@@ -1,0 +1,186 @@
+{
+  "name": "z-avalonia-plugins",
+  "description": "Community and companion plugin marketplace for ZCode Avalonia and ZCode CLI (Skills, Commands, Subagents, Hooks, and MCP servers).",
+  "owner": {
+    "name": "Nova2003-emoji",
+    "url": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins"
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Lightweight, zero-Webview plugin marketplace tailored for ZCode Avalonia and ZCode CLI.",
+    "homepage": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins"
+  },
+  "plugins": [
+    {
+      "name": "z-avalonia-dev-kit",
+      "version": "0.1.0",
+      "displayName": "Z-Avalonia Dev Kit",
+      "displayName_i18n": {
+        "zh-CN": "Z-Avalonia 开发助手套件",
+        "en": "Z-Avalonia Dev Kit"
+      },
+      "description": "NativeAOT & Avalonia 12 guardrails skill, structured diff review & commit message commands, and a read-only code review subagent.",
+      "description_i18n": {
+        "zh-CN": "提供 .NET NativeAOT 与 Avalonia 12 工程规范技能、结构化 Diff 审查与提交信息命令，以及只读代码审查子代理。",
+        "en": "NativeAOT & Avalonia 12 guardrails skill, structured diff review & commit message commands, and a read-only code review subagent."
+      },
+      "category": "development",
+      "author": {
+        "name": "Nova2003-emoji",
+        "url": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins"
+      },
+      "homepage": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins/tree/main/plugins/z-avalonia-dev-kit",
+      "tags": [
+        "avalonia",
+        "dotnet",
+        "nativeaot",
+        "code-review",
+        "skills",
+        "subagent"
+      ],
+      "componentTypes": [
+        "skill",
+        "command",
+        "agent"
+      ],
+      "examplePrompts": [
+        "/review-diff",
+        "/commit-msg",
+        "使用 avalonia-aot-guard 检查当前改动是否满足零反射 AOT 与主题 Token 规范"
+      ],
+      "source": "./plugins/z-avalonia-dev-kit",
+      "listing": {
+        "displayName": "Z-Avalonia Dev Kit",
+        "displayNameI18n": {
+          "zh-CN": "Z-Avalonia 开发助手套件",
+          "en": "Z-Avalonia Dev Kit"
+        },
+        "descriptionI18n": {
+          "zh-CN": "提供 .NET NativeAOT 与 Avalonia 12 工程规范技能、结构化 Diff 审查与提交信息命令，以及只读代码审查子代理。",
+          "en": "NativeAOT & Avalonia 12 guardrails skill, structured diff review & commit message commands, and a read-only code review subagent."
+        },
+        "category": "development",
+        "publisherType": "community",
+        "tags": [
+          "avalonia",
+          "dotnet",
+          "nativeaot",
+          "code-review"
+        ]
+      }
+    },
+    {
+      "name": "git-hygiene-toolkit",
+      "version": "0.1.0",
+      "displayName": "Git Hygiene Toolkit",
+      "displayName_i18n": {
+        "zh-CN": "Git 卫生与安全规范套件",
+        "en": "Git Hygiene Toolkit"
+      },
+      "description": "Safe Git workflow skill, release-notes & merged-branch inspection commands, and a PreToolUse guard hook that catches force-pushes and accidental secret leaks.",
+      "description_i18n": {
+        "zh-CN": "提供安全分支/工作树规范技能、发布说明生成与已合并分支清理检查命令，以及拦截危险强推与误泄密钥的 PreToolUse 钩子。",
+        "en": "Safe Git workflow skill, release-notes & merged-branch inspection commands, and a PreToolUse guard hook that catches force-pushes and accidental secret leaks."
+      },
+      "category": "productivity",
+      "author": {
+        "name": "Nova2003-emoji",
+        "url": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins"
+      },
+      "homepage": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins/tree/main/plugins/git-hygiene-toolkit",
+      "tags": [
+        "git",
+        "security",
+        "hooks",
+        "release-notes",
+        "workflow"
+      ],
+      "componentTypes": [
+        "skill",
+        "command",
+        "hook"
+      ],
+      "examplePrompts": [
+        "/release-notes",
+        "/clean-branches",
+        "检查当前暂存区是否符合安全 Git 提交规范"
+      ],
+      "source": "./plugins/git-hygiene-toolkit",
+      "listing": {
+        "displayName": "Git Hygiene Toolkit",
+        "displayNameI18n": {
+          "zh-CN": "Git 卫生与安全规范套件",
+          "en": "Git Hygiene Toolkit"
+        },
+        "descriptionI18n": {
+          "zh-CN": "提供安全分支/工作树规范技能、发布说明生成与已合并分支清理检查命令，以及拦截危险强推与误泄密钥的 PreToolUse 钩子。",
+          "en": "Safe Git workflow skill, release-notes & merged-branch inspection commands, and a PreToolUse guard hook that catches force-pushes and accidental secret leaks."
+        },
+        "category": "productivity",
+        "publisherType": "community",
+        "tags": [
+          "git",
+          "security",
+          "hooks",
+          "workflow"
+        ]
+      }
+    },
+    {
+      "name": "workspace-notes-mcp",
+      "version": "0.1.0",
+      "displayName": "Workspace Notes MCP",
+      "displayName_i18n": {
+        "zh-CN": "项目便签与任务清单 MCP",
+        "en": "Workspace Notes MCP"
+      },
+      "description": "Zero-dependency local stdio MCP server for per-project scratchpad notes and TODO checklists stored in .zcode-notes.json, bundled with a skill and /todo command.",
+      "description_i18n": {
+        "zh-CN": "零依赖本地 stdio MCP 服务，在当前项目内维护 .zcode-notes.json 便签与待办清单，附带使用技能与 /todo 快捷命令。",
+        "en": "Zero-dependency local stdio MCP server for per-project scratchpad notes and TODO checklists stored in .zcode-notes.json, bundled with a skill and /todo command."
+      },
+      "category": "integrations",
+      "author": {
+        "name": "Nova2003-emoji",
+        "url": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins"
+      },
+      "homepage": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins/tree/main/plugins/workspace-notes-mcp",
+      "tags": [
+        "mcp",
+        "notes",
+        "todo",
+        "local",
+        "zero-dependency"
+      ],
+      "componentTypes": [
+        "mcp",
+        "skill",
+        "command"
+      ],
+      "examplePrompts": [
+        "/todo 列出当前项目未完成的待办事项",
+        "把「合并分支前验证 Linux NativeAOT」加入项目待办清单"
+      ],
+      "source": "./plugins/workspace-notes-mcp",
+      "listing": {
+        "displayName": "Workspace Notes MCP",
+        "displayNameI18n": {
+          "zh-CN": "项目便签与任务清单 MCP",
+          "en": "Workspace Notes MCP"
+        },
+        "descriptionI18n": {
+          "zh-CN": "零依赖本地 stdio MCP 服务，在当前项目内维护 .zcode-notes.json 便签与待办清单，附带使用技能与 /todo 快捷命令。",
+          "en": "Zero-dependency local stdio MCP server for per-project scratchpad notes and TODO checklists stored in .zcode-notes.json, bundled with a skill and /todo command."
+        },
+        "category": "integrations",
+        "publisherType": "community",
+        "tags": [
+          "mcp",
+          "notes",
+          "todo",
+          "local"
+        ]
+      }
+    }
+  ]
+}

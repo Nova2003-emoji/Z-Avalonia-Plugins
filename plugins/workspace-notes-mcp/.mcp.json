@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "workspace-notes": {
+      "command": "node",
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/server/index.mjs"
+      ],
+      "cwd": "${ZCODE_PROJECT_DIR}",
+      "env": {
+        "ZCODE_NOTES_PROJECT_DIR": "${ZCODE_PROJECT_DIR}"
+      }
+    }
+  }
+}
