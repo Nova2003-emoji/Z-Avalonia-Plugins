@@ -10,7 +10,8 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -320,6 +321,105 @@ if (existsSync(mcpScript)) {
     }
   } finally {
     rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
+// 3b. Live smoke test: browser-harness-mcp stdio MCP server (static engine, zero browser needed)
+const browserMcpScript = join(repoRoot, "plugins", "browser-harness-mcp", "server", "index.mjs");
+if (existsSync(browserMcpScript)) {
+  const fixtureServer = createServer((_req, res) => {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end('<!doctype html><title>Validator Page</title><h1>Hello</h1><button type="button">Run</button>');
+  });
+  await new Promise((ok) => fixtureServer.listen(0, "127.0.0.1", ok));
+  const { port } = fixtureServer.address();
+  const proc = spawn(process.execPath, [browserMcpScript], {
+    stdio: ["pipe", "pipe", "pipe"],
+    env: {
+      ...process.env,
+      ZCODE_BROWSER_BIN: "${ZCODE_BROWSER_BIN}",
+      ZCODE_BROWSER_CDP_URL: "${ZCODE_BROWSER_CDP_URL}",
+    },
+  });
+  try {
+    let buf = "";
+    let stderr = "";
+    const pending = new Map();
+    proc.stdout.setEncoding("utf8");
+    proc.stdout.on("data", (chunk) => {
+      buf += chunk;
+      let idx;
+      while ((idx = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, idx).trim();
+        buf = buf.slice(idx + 1);
+        if (!line) continue;
+        const msg = JSON.parse(line);
+        const resolvePending = pending.get(msg.id);
+        if (resolvePending) {
+          pending.delete(msg.id);
+          resolvePending(msg);
+        }
+      }
+    });
+    proc.stderr.setEncoding("utf8");
+    proc.stderr.on("data", (c) => { stderr += c; });
+
+    const sendRpc = (id, method, params = {}) =>
+      new Promise((ok, bad) => {
+        const timer = setTimeout(() => {
+          pending.delete(id);
+          bad(new Error(`browser-harness-mcp ${method} timed out: ${stderr}`));
+        }, 10000);
+        pending.set(id, (msg) => {
+          clearTimeout(timer);
+          ok(msg);
+        });
+        proc.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id, method, params })}\n`);
+      });
+
+    await sendRpc(1, "initialize", {
+      protocolVersion: "2024-11-05",
+      capabilities: {},
+      clientInfo: { name: "validator", version: "1.0.0" },
+    });
+    const listResp = await sendRpc(2, "tools/list", {});
+    const toolNames = (listResp?.result?.tools ?? []).map((t) => t.name);
+    for (const reqTool of ["browser_open", "browser_snapshot", "browser_console", "browser_act", "browser_screenshot", "browser_close"]) {
+      if (!toolNames.includes(reqTool)) {
+        fail(`browser-harness-mcp missing tool: ${reqTool}`);
+      }
+    }
+    const openResp = await sendRpc(3, "tools/call", {
+      name: "browser_open",
+      arguments: { url: `http://127.0.0.1:${port}/`, engine: "static" },
+    });
+    const openText = openResp?.result?.content?.[0]?.text ?? "";
+    if (openResp?.result?.isError || !openText.includes("Validator Page")) {
+      fail(`browser-harness-mcp static open failed: ${openText}`);
+    }
+    const snapResp = await sendRpc(4, "tools/call", { name: "browser_snapshot", arguments: {} });
+    const snapText = snapResp?.result?.content?.[0]?.text ?? "";
+    if (snapResp?.result?.isError || !/@e\d+ \[button\] "Run"/.test(snapText)) {
+      fail(`browser-harness-mcp static snapshot missing expected ref: ${snapText}`);
+    }
+    await sendRpc(5, "tools/call", { name: "browser_close", arguments: {} });
+
+    const exitCode = await new Promise((ok) => {
+      const t = setTimeout(() => ok("timeout"), 5000);
+      proc.once("exit", (code) => {
+        clearTimeout(t);
+        ok(code);
+      });
+      proc.stdin.end();
+    });
+    if (exitCode !== 0) {
+      fail(`browser-harness-mcp did not exit 0 on stdin EOF (got ${exitCode}): ${stderr}`);
+    }
+  } catch (err) {
+    fail(`browser-harness-mcp smoke check error: ${err?.message ?? err}`);
+  } finally {
+    if (proc.exitCode === null) proc.kill("SIGKILL");
+    fixtureServer.close();
   }
 }
 

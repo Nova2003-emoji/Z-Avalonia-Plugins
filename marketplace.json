@@ -181,6 +181,63 @@
           "local"
         ]
       }
+    },
+    {
+      "name": "browser-harness-mcp",
+      "version": "0.1.0",
+      "displayName": "Browser Harness MCP",
+      "displayName_i18n": {
+        "zh-CN": "无头浏览器自动化 MCP",
+        "en": "Browser Harness MCP"
+      },
+      "description": "Zero-dependency local stdio MCP server that drives a real headless browser over the DevTools protocol (or a pure-HTTP static engine) for token-efficient page snapshots, clicks, typing, console capture and screenshots, bundled with a skill and /browse command.",
+      "description_i18n": {
+        "zh-CN": "零依赖本地 stdio MCP 服务，通过 DevTools 协议驱动真实无头浏览器（或纯 HTTP 静态引擎），提供精简页面快照、点击、输入、控制台捕获与截图，附带使用技能与 /browse 快捷命令。",
+        "en": "Zero-dependency local stdio MCP server that drives a real headless browser over the DevTools protocol (or a pure-HTTP static engine) for token-efficient page snapshots, clicks, typing, console capture and screenshots, bundled with a skill and /browse command."
+      },
+      "category": "integrations",
+      "author": {
+        "name": "Nova2003-emoji",
+        "url": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins"
+      },
+      "homepage": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins/tree/main/plugins/browser-harness-mcp",
+      "tags": [
+        "mcp",
+        "browser",
+        "headless",
+        "cdp",
+        "automation",
+        "screenshot"
+      ],
+      "componentTypes": [
+        "mcp",
+        "skill",
+        "command"
+      ],
+      "examplePrompts": [
+        "/browse https://example.com 截图并总结页面主要内容",
+        "打开本地页面，点击提交按钮后检查控制台报错"
+      ],
+      "source": "./plugins/browser-harness-mcp",
+      "listing": {
+        "displayName": "Browser Harness MCP",
+        "displayNameI18n": {
+          "zh-CN": "无头浏览器自动化 MCP",
+          "en": "Browser Harness MCP"
+        },
+        "descriptionI18n": {
+          "zh-CN": "零依赖本地 stdio MCP 服务，通过 DevTools 协议驱动真实无头浏览器（或纯 HTTP 静态引擎），提供精简页面快照、点击、输入、控制台捕获与截图，附带使用技能与 /browse 快捷命令。",
+          "en": "Zero-dependency local stdio MCP server that drives a real headless browser over the DevTools protocol (or a pure-HTTP static engine) for token-efficient page snapshots, clicks, typing, console capture and screenshots, bundled with a skill and /browse command."
+        },
+        "category": "integrations",
+        "publisherType": "community",
+        "tags": [
+          "mcp",
+          "browser",
+          "cdp",
+          "automation"
+        ]
+      }
     }
   ]
 }

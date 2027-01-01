@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "browser-harness": {
+      "command": "node",
+      "args": [
+        "${ZCODE_PLUGIN_ROOT}/server/index.mjs"
+      ],
+      "cwd": "${ZCODE_PROJECT_DIR}",
+      "env": {
+        "ZCODE_BROWSER_BIN": "${ZCODE_BROWSER_BIN}",
+        "ZCODE_BROWSER_CDP_URL": "${ZCODE_BROWSER_CDP_URL}"
+      }
+    }
+  }
+}

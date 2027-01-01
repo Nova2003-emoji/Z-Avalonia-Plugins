@@ -1,0 +1,12 @@
+{
+  "name": "browser-harness-mcp",
+  "version": "0.1.0",
+  "description": "Zero-dependency local stdio MCP server that drives a real headless browser over the DevTools protocol (or a pure-HTTP static engine) for token-efficient page snapshots, clicks, typing, console capture and screenshots, bundled with a skill and /browse command.",
+  "author": {
+    "name": "Nova2003-emoji",
+    "url": "https://github.com/Nova2003-emoji/Z-Avalonia-Plugins"
+  },
+  "license": "Apache-2.0",
+  "skills": "skills",
+  "commands": "commands"
+}
